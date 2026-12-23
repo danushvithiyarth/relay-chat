@@ -22,6 +22,14 @@ jobs:
         git push --force \
         -o ci.variable="IMAGE_TAG=${{ github.run_id }}" \
         https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/protfolio-website/relay-chat-test.git
+
+    - name: Trigger GitLab Pipeline
+      run: |
+        curl -X POST \
+        --fail \
+        -F token=${{ secrets.PROJECT_TOKEN }} \
+        -F ref=main \
+        https://gitlab.com/api/v4/projects/90659172/trigger/pipeline
     
     - name: Build Docker image for Frontend
       run: |
