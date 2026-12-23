@@ -18,9 +18,9 @@ jobs:
       run: |
         cd frontend
         docker build . --file Dockerfile --tag danushvithiyarth/relaychat-frontend:${{ github.run_id }}
-        echo "${{ github.DOCKER_PASS }}" | docker login -u danushvithiyarth --password-stdin
+        echo "${{ secrets.DOCKER_PASS }}" | docker login -u danushvithiyarth --password-stdin
     - name: Build Docker image for Backend
       run: |
         cd backend
         docker build . --file Dockerfile --tag danushvithiyarth/relaychat-backend:${{ github.run_id }}
-        echo "${{ github.DOCKER_PASS }}" | docker login -u danushvithiyarth --password-stdin
+        echo "${{ secrets.DOCKER_PASS }}" | docker login -u danushvithiyarth --password-stdin
