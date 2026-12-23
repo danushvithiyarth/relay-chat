@@ -16,8 +16,8 @@ trivy-test:
     name: aquasec/trivy:latest
     entrypoint: [""]
   script:
-    - trivy image --format json --output trivy-backend.json danushvithiyarth/relaychat-backend:latest
-    - trivy image --format json --output trivy-frontend.json danushvithiyarth/relaychat-frontend:latest
+    - trivy image --format json --output trivy-backend.json danushvithiyarth/relaychat-backend:$IMAGE_TAG
+    - trivy image --format json --output trivy-frontend.json danushvithiyarth/relaychat-frontend:$IMAGE_TAG
   artifacts:
     when: always
     paths:
