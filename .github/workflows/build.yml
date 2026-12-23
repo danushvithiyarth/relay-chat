@@ -16,10 +16,9 @@ jobs:
     - uses: actions/checkout@v4
     - name: Push code to GitLab
       run: |
-        git --help
         git push --force \
         -o ci.variable="IMAGE_TAG=${{ github.run_id }}" \
-        https://oauth2:${{ secrets.GITLAB_TOKEN }}@https://gitlab.com HEAD:main
+        https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/danushvithiyarth/relay-chat-test.git
     
     - name: Build Docker image for Frontend
       run: |
