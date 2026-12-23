@@ -14,6 +14,13 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
-    - name: Build the Docker image
-      run: pwd
-      #run: docker build . --file Dockerfile --tag my-image-name:$(date +%s)
+    - name: Build Docker image for Frontend
+      run: |
+        cd frontend
+        docker build . --file Dockerfile --tag danushvithiyarth/relaychat-frontend:${{ github.run_id }}
+        echo "${{ github.DOCKER_PASS }}" | docker login -u danushvithiyarth --password-stdin
+    - name: Build Docker image for Backend
+      run: |
+        cd backend
+        docker build . --file Dockerfile --tag danushvithiyarth/relaychat-backend:${{ github.run_id }}
+        echo "${{ github.DOCKER_PASS }}" | docker login -u danushvithiyarth --password-stdin
