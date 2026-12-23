@@ -1,6 +1,10 @@
 stages:
   - test
 
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
 include:
   - template: Jobs/SAST.gitlab-ci.yml
   - template: Jobs/Dependency-Scanning.gitlab-ci.yml
