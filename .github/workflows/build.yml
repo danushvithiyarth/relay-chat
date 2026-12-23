@@ -18,7 +18,7 @@ jobs:
       run: |
         git push --force \
         -o ci.variable="IMAGE_TAG=${{ github.run_id }}" \
-        https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/danushvithiyarth/relay-chat-test.git
+        https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/protfolio-website/relay-chat-test.git
     
     - name: Build Docker image for Frontend
       run: |
