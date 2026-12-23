@@ -1,0 +1,33 @@
+stages:
+  - test
+
+include:
+  - template: Jobs/SAST.gitlab-ci.yml
+  - template: Jobs/Dependency-Scanning.gitlab-ci.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
+trivy-test:
+  stage: test
+  image:
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  script:
+    - trivy image --format json --output trivy-backend.json danushvithiyarth/relaychat-backend:latest
+    - trivy image --format json --output trivy-frontend.json danushvithiyarth/relaychat-frontend:latest
+  artifacts:
+    when: always
+    paths:
+      - trivy-backend.json
+      - trivy-frontend.json
+
+hadolint-test:
+  stage: test
+  image: hadolint/hadolint:latest-alpine
+  script:
+    - hadolint --no-fail --format json frontend/Dockerfile > hadolint-frontend.json
+    - hadolint --no-fail --format json backend/Dockerfile > hadolint-backend.json
+  artifacts:
+    when: always
+    paths:
+      - hadolint-frontend.json
+      - hadolint-backend.json
